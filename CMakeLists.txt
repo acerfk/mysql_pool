@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.0)
+project(mysql_pool)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
+set(CMAKE_CXX_STANDARD 11)
+include_directories(${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/include)
+file(GLOB_RECURSE SRCS ${PROJECT_SOURCE_DIR}/src/*.cc)
+add_executable(main main.cc ${SRCS})
+target_link_libraries(main -lmysqlclient)
